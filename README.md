@@ -7,6 +7,7 @@ Analysis of Closed-End Fund (CEF) discounts to NAV using a proprietary dataset o
 **For analysis results and charts, please refer to:**
 - **`case_study.ipynb`** — full walkthrough of the analysis with inline charts and commentary
 - **`strategy_explanation.md`** — detailed explanation of the trading strategy and backtest results
+- **`CEF Discount Analysis.pdf`** — PDF report with key plots and results exported from the analysis
 
 ## Setup
 
