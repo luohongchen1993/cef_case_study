@@ -2,6 +2,12 @@
 
 Analysis of Closed-End Fund (CEF) discounts to NAV using a proprietary dataset of ~600 funds from 2016–2024, plus a beta-hedged discount mean-reversion trading strategy.
 
+## Results
+
+**For analysis results and charts, please refer to:**
+- **`case_study.ipynb`** — full walkthrough of the analysis with inline charts and commentary
+- **`strategy_explanation.md`** — detailed explanation of the trading strategy and backtest results
+
 ## Setup
 
 ```bash
@@ -18,26 +24,31 @@ streamlit run app.py
 
 ```
 ├── src/
-│   ├── data_loader.py    # Load pkl files, build discount panel
-│   ├── features.py       # Market data via yfinance, factor construction
-│   ├── analysis.py       # Part 1: discount analytics and charts
-│   ├── strategy.py       # Part 2: backtest engine and metrics
-│   └── precompute.py     # Run all heavy computation, cache to output/
-├── app.py                # Streamlit 4-page dashboard
-├── output/               # Precomputed pkl + HTML chart files
+│   ├── data_loader.py      # Load pkl files, build discount panel
+│   ├── features.py         # Market data via yfinance, factor construction
+│   ├── analysis.py         # Part 1: discount analytics and charts
+│   ├── strategy.py         # Part 2: backtest engine and metrics
+│   └── precompute.py       # Run all heavy computation, cache to output/
+├── app.py                  # Streamlit 4-page dashboard
+├── case_study.ipynb        # Analysis notebook with results and commentary
+├── strategy_explanation.md
 └── requirements.txt
 ```
 
 ## Data
 
-Four pkl files (from proprietary MySQL database):
+The raw data was sourced from a proprietary MySQL database and downloaded locally as pkl files
+prior to analysis. **These files are not included in the repository.** The four pkl files
+expected by the code are:
 
 | File | Contents |
 |---|---|
 | `prices.pkl` | Daily OHLC + volume for 627 CEFs, 2016–2024 |
-| `navs.pkl` | Daily NAV per share (integer-rounded) |
+| `navs.pkl` | Daily NAV per share (integer-rounded to nearest $1) |
 | `meta.pkl` | Fund metadata (name, exchange, delisting status) |
-| `borrow.pkl` | Intraday short borrow cost and availability |
+| `borrow.pkl` | Intraday short borrow cost and share availability |
+
+To reproduce the analysis, place these pkl files in the project root before running `src/precompute.py`.
 
 **NAV precision note:** NAVs are stored as integers (rounded to nearest $1). Discount z-scores
 (relative to each fund's own history) are used for signal generation rather than absolute levels.
@@ -58,4 +69,4 @@ Four pkl files (from proprietary MySQL database):
 | Calmar | 0.13 | 0.03 | 0.34 |
 
 The strategy is market-neutral by design — its edge is discount reversion, not market beta.
-The low drawdown (-11%) vs. the EW benchmark (-44%) reflects the effectiveness of the ETF hedge.
+The low drawdown (−11%) vs. the EW benchmark (−44%) reflects the effectiveness of the ETF hedge.
