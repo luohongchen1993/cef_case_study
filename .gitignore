@@ -1,0 +1,22 @@
+# Proprietary data files
+*.pkl
+*.pdf
+
+# Generated outputs (rebuild with: python src/precompute.py)
+output/
+
+# Credentials / internal
+fetch_data.py
+v1-plan.md
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store

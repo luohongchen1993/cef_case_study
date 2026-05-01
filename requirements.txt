@@ -1,0 +1,12 @@
+pandas
+numpy
+matplotlib
+plotly
+scikit-learn
+statsmodels
+sqlalchemy
+pymysql
+yfinance
+streamlit
+pyarrow
+scipy
